@@ -1,0 +1,30 @@
+@Ticket.Api_HostAddress = http://localhost:5125
+@AuthToken = user_id=00000000-0000-0000-0000-000000000001;org_id=00000000-0000-0000-0000-0000000000ab;perms=crm:ticket:read,crm:ticket:update,crm:ticket:comment,crm:ticket:attach,crm:ticket:tag,crm:ticket:pause,crm:ticket:resume,crm:ticket:close,crm:ticket:view_internal_note,crm:workflow:control
+
+### Get ticket details
+GET {{Ticket.Api_HostAddress}}/api/crm/work-items/{{ticketId}}
+Authorization: Bearer {{AuthToken}}
+Accept: application/json
+
+### Update ticket assignee
+PATCH {{Ticket.Api_HostAddress}}/api/crm/work-items/{{ticketId}}
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "assignee_id": "{{assigneeId}}"
+}
+
+### Submit processing update
+POST {{Ticket.Api_HostAddress}}/api/crm/work-items/{{ticketId}}/updates
+Authorization: Bearer {{AuthToken}}
+Content-Type: application/json
+
+{
+  "body": "Đã kiểm tra cảm biến, hoạt động bình thường.",
+  "time_spent_minutes": 15,
+  "is_internal": false,
+  "attachments": [],
+  "tags_add": [],
+  "tags_remove": []
+}
